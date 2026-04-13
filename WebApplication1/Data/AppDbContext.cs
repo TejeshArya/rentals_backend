@@ -1,3 +1,4 @@
+using System;
 using Microsoft.EntityFrameworkCore;
 using WebApplication1.Models;
 
@@ -14,6 +15,13 @@ public class AppDbContext : DbContext
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
+
+        // Use the exact deterministic values that were used when the existing
+        // migration was generated so the model snapshot matches the current model.
+        // Changing seeded values after creating a migration causes EF to report
+        // pending model changes when calling `Database.Migrate()`.
+        const string adminPasswordHash = "$2a$11$jFzk7udFoPQ2y2UOzUuZN.fGLm4GdevdX6g5lzQYDlp5jGksNhK6C";
+        const string vendorPasswordHash = "$2a$11$1DBWig4rPiCUaKqga0OVbu.5aLQFoZe8c07Pju/KonmFLKThq8k4a";
 
         // User: unique email
         modelBuilder.Entity<User>()
@@ -50,9 +58,9 @@ public class AppDbContext : DbContext
             Phone = "9999999999",
             City = "Mumbai",
             Role = "admin",
-            PasswordHash = BCrypt.Net.BCrypt.HashPassword("Admin@123"),
+            PasswordHash = adminPasswordHash,
             IsActive = true,
-            CreatedAt = DateTime.UtcNow
+            CreatedAt = new DateTime(2026, 4, 13, 15, 9, 8, 400, DateTimeKind.Utc).AddTicks(4426)
         });
 
         // Seed a vendor
@@ -64,13 +72,13 @@ public class AppDbContext : DbContext
             Phone = "9888888888",
             City = "Mumbai",
             Role = "vendor",
-            PasswordHash = BCrypt.Net.BCrypt.HashPassword("Vendor@123"),
+            PasswordHash = vendorPasswordHash,
             IsActive = true,
-            CreatedAt = DateTime.UtcNow
+            CreatedAt = new DateTime(2026, 4, 13, 15, 9, 9, 9, DateTimeKind.Utc).AddTicks(5571)
         });
 
         // Seed sample vehicles
-        modelBuilder.Entity<Vehicle>().HasData(
+            modelBuilder.Entity<Vehicle>().HasData(
             new Vehicle
             {
                 Id = 1,
@@ -90,7 +98,7 @@ public class AppDbContext : DbContext
                 IsAvailable = true,
                 Description = "Experience ultimate luxury with the Mercedes-Benz S-Class. Perfect for business trips and special occasions.",
                 VendorId = 2,
-                CreatedAt = DateTime.UtcNow
+                CreatedAt = new DateTime(2026, 4, 13, 15, 9, 9, 12, DateTimeKind.Utc).AddTicks(6464)
             },
             new Vehicle
             {
@@ -111,7 +119,7 @@ public class AppDbContext : DbContext
                 IsAvailable = true,
                 Description = "The iconic Toyota Fortuner — powerful, spacious, and reliable for all terrains.",
                 VendorId = 2,
-                CreatedAt = DateTime.UtcNow
+                CreatedAt = new DateTime(2026, 4, 13, 15, 9, 9, 12, DateTimeKind.Utc).AddTicks(8270)
             },
             new Vehicle
             {
@@ -132,7 +140,7 @@ public class AppDbContext : DbContext
                 IsAvailable = true,
                 Description = "Comfortable and fuel-efficient Honda City for city commutes and intercity travel.",
                 VendorId = 2,
-                CreatedAt = DateTime.UtcNow
+                CreatedAt = new DateTime(2026, 4, 13, 15, 9, 9, 12, DateTimeKind.Utc).AddTicks(8284)
             },
             new Vehicle
             {
@@ -153,7 +161,7 @@ public class AppDbContext : DbContext
                 IsAvailable = true,
                 Description = "Eco-friendly Tata Nexon EV with 300km+ range. Perfect for the environmentally conscious traveler.",
                 VendorId = 2,
-                CreatedAt = DateTime.UtcNow
+                CreatedAt = new DateTime(2026, 4, 13, 15, 9, 9, 12, DateTimeKind.Utc).AddTicks(8294)
             },
             new Vehicle
             {
@@ -174,7 +182,7 @@ public class AppDbContext : DbContext
                 IsAvailable = true,
                 Description = "Iconic Royal Enfield Classic 350 for the ultimate riding experience on Indian roads.",
                 VendorId = 2,
-                CreatedAt = DateTime.UtcNow
+                CreatedAt = new DateTime(2026, 4, 13, 15, 9, 9, 12, DateTimeKind.Utc).AddTicks(8305)
             }
         );
     }
